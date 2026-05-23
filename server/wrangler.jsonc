@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sparked-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "ENVIRONMENT": "production"
+  }
+  // Secrets (set via `wrangler secret put`, NEVER committed):
+  //   GEMINI_API_KEY         — Google AI Studio API key (free tier: 1500 req/day)
+  //   CLIENT_SHARED_SECRET   — shared secret the mobile client sends in Authorization header
+  //
+  // Workers AI (Whisper) needs no key — it uses the `AI` binding above on the Workers free plan.
+}

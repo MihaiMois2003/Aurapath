@@ -1,0 +1,21 @@
+{
+  "name": "sparked-server",
+  "version": "1.0.0",
+  "description": "Cloudflare Workers proxy for Sparked AI features (Gemini + Workers AI Whisper)",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "typecheck": "tsc --noEmit",
+    "secrets:set": "echo Run: wrangler secret put GEMINI_API_KEY  &&  wrangler secret put CLIENT_SHARED_SECRET"
+  },
+  "dependencies": {
+    "hono": "^4.6.14"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250109.0",
+    "typescript": "^5.7.2",
+    "wrangler": "^3.99.0"
+  }
+}

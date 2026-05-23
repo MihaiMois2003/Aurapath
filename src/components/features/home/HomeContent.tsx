@@ -119,6 +119,33 @@ export function HomeContent() {
 
           <Spacer size="xl" />
 
+          <SlideUp delay={500} from={24}>
+            <Card variant="solid" padding="lg" radius="xl" elevated>
+              <View style={styles.heroRow}>
+                <View style={styles.interviewEmoji}>
+                  <Text style={{ fontSize: 26 }}>🎤</Text>
+                </View>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={styles.heroTitle}>Spark Interview</Text>
+                  <Text style={styles.heroDescription}>
+                    Antrenează-te pentru interviul de vis. AI-ul te ghidează în română.
+                  </Text>
+                </View>
+              </View>
+              <Spacer size="md" />
+              <Button
+                label="Încearcă acum"
+                fullWidth
+                onPress={() => router.push('/interview')}
+                trailingIcon={
+                  <Ionicons name="mic" size={18} color={Colors.textPrimary} />
+                }
+              />
+            </Card>
+          </SlideUp>
+
+          <Spacer size="xl" />
+
           <Text style={styles.sectionLabel}>Pilonii Sparked</Text>
           <Spacer size="md" />
 
@@ -211,6 +238,14 @@ const styles = StyleSheet.create({
     ...Typography.micro,
     color: Colors.primaryLight,
     textTransform: 'uppercase',
+  },
+  interviewEmoji: {
+    width: 48,
+    height: 48,
+    borderRadius: Radius.md,
+    backgroundColor: Colors.surfaceElevated,
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
   },
   pillars: { gap: Spacing.sm + 4 },
   pillarRow: {
