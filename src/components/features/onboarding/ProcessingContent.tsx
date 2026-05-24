@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
@@ -18,19 +18,23 @@ import {
   Spacer,
 } from '@/components';
 import { Colors, Spacing, Typography } from '@/constants';
-import { useUserStore } from '@/store';
+import { useOnboarding } from '@/hooks';
 
 const STAGES = [
-  'Analizez pasiunile tale...',
-  'Construiesc profilul tău unic...',
-  'Caut cariere care îți seamănă...',
-  'Pregătesc Career Compass-ul...',
+  'Analizăm profilul tău RIASEC...',
+  'Identificăm pattern-urile din răspunsurile tale...',
+  'Corelăm cu baza de date de cariere...',
+  'Personalizăm recomandările pentru Cluj...',
+  'Gata! Hai să vezi verdictul.',
 ] as const;
+
+const STAGE_DURATION_MS = 1500;
 
 export function ProcessingContent() {
   const router = useRouter();
-  const completeOnboarding = useUserStore((s) => s.completeOnboarding);
+  const { submitOnboarding } = useOnboarding();
   const [stageIdx, setStageIdx] = useState(0);
+  const submittedRef = useRef(false);
   const spin = useSharedValue(0);
   const pulse = useSharedValue(0);
 
@@ -47,31 +51,43 @@ export function ProcessingContent() {
   }, [pulse, spin]);
 
   useEffect(() => {
-    const totalDuration = 4400;
-    const perStage = totalDuration / STAGES.length;
     const timers = STAGES.map((_, idx) =>
       setTimeout(() => {
         setStageIdx(idx);
         void Haptics.selectionAsync();
-      }, idx * perStage),
+      }, idx * STAGE_DURATION_MS),
     );
+
+    const startSubmit = async () => {
+      if (submittedRef.current) return;
+      submittedRef.current = true;
+      try {
+        await submitOnboarding();
+      } catch (err) {
+        console.warn('[processing] submit failed', err);
+      }
+    };
+
+    void startSubmit();
+
+    const finalDelay = (STAGES.length - 1) * STAGE_DURATION_MS + 600;
     const done = setTimeout(() => {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      completeOnboarding();
       router.replace('/(main)/home');
-    }, totalDuration + 200);
+    }, finalDelay);
+
     return () => {
       timers.forEach(clearTimeout);
       clearTimeout(done);
     };
-  }, [completeOnboarding, router]);
+  }, [router, submitOnboarding]);
 
   const spinStyle = useAnimatedStyle(() => ({
     transform: [{ rotate: `${spin.value}deg` }],
   }));
 
   const pulseStyle = useAnimatedStyle(() => ({
-    opacity: 0.6 + pulse.value * 0.4,
+    opacity: 0.55 + pulse.value * 0.45,
     transform: [{ scale: 0.9 + pulse.value * 0.15 }],
   }));
 
@@ -103,9 +119,7 @@ export function ProcessingContent() {
           <Text style={styles.stage}>{STAGES[stageIdx]}</Text>
         </FadeIn>
         <Spacer size="sm" />
-        <Text style={styles.hint}>
-          Sparked învață ce te face unic
-        </Text>
+        <Text style={styles.hint}>Sparked învață ce te face unic</Text>
 
         <Spacer flex={1} />
       </Container>
@@ -113,8 +127,8 @@ export function ProcessingContent() {
   );
 }
 
-const ORBIT_SIZE = 180;
-const SATELLITE = 12;
+const ORBIT_SIZE = 200;
+const SATELLITE = 14;
 
 const styles = StyleSheet.create({
   glow: {
@@ -160,7 +174,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.glow,
   },
   spark: {
-    fontSize: 56,
+    fontSize: 64,
     color: Colors.textPrimary,
     textShadowColor: Colors.primary,
     textShadowOffset: { width: 0, height: 0 },

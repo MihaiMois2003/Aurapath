@@ -14,8 +14,8 @@ export default function MainLayout() {
       <Tabs.Screen name="home" options={{ title: 'Acasă' }} />
       <Tabs.Screen name="compass" options={{ title: 'Compass' }} />
       <Tabs.Screen name="map" options={{ title: 'Hartă' }} />
-      <Tabs.Screen name="report" options={{ title: 'Report' }} />
       <Tabs.Screen name="profile" options={{ title: 'Profil' }} />
+      <Tabs.Screen name="report" options={{ href: null }} />
     </Tabs>
   );
 }

@@ -1,5 +1,5 @@
 import {
-  FREE_TIME_OPTIONS,
+  PASSION_OPTIONS,
   QuestionScreen,
 } from '@/components/features/onboarding';
 
@@ -7,10 +7,10 @@ export default function Question3() {
   return (
     <QuestionScreen
       stepIndex={2}
-      storeKey="freeTime"
-      title="Ce faci în timpul liber?"
-      subtitle="Acțiunile tale spun mai mult decât cuvintele."
-      options={FREE_TIME_OPTIONS}
+      storeKey="passions"
+      title="Ce te aprinde? Ce îți dă energie?"
+      subtitle="Verbele tale — ce vrei să faci, nu doar să vezi."
+      options={PASSION_OPTIONS}
       minSelections={2}
       nextRoute="/(onboarding)/question-4"
     />

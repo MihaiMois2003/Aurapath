@@ -5,3 +5,5 @@ export * from './QuestionScreen';
 export * from './IntroContent';
 export * from './ProcessingContent';
 export * from './questionOptions';
+export * from './WorkStyleCard';
+export * from './WorkStyleScreen';
